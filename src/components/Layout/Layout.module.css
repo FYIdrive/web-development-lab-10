@@ -1,0 +1,159 @@
+/* Каркас приложения на CSS Grid с именованными областями */
+.layout {
+  display: grid;
+  grid-template-areas:
+    'header header'
+    'main sidebar'
+    'footer footer';
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--space-5);
+  row-gap: var(--space-5);
+  min-height: 100vh;
+}
+
+.header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logoMark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.navList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.active,
+.active:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.counter {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 22px;
+  text-align: center;
+}
+
+.main {
+  grid-area: main;
+  min-width: 0;
+  padding-left: max(var(--space-5), calc((100vw - var(--content-max-width)) / 2 + var(--space-5)));
+}
+
+.sidebar {
+  grid-area: sidebar;
+  padding-right: max(var(--space-5), calc((100vw - var(--content-max-width)) / 2 + var(--space-5)));
+}
+
+.footer {
+  grid-area: footer;
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* Планшет и меньше: одна колонка, сводка уходит под основной контент */
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-areas:
+      'header'
+      'main'
+      'sidebar'
+      'footer';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main,
+  .sidebar {
+    padding-inline: var(--space-5);
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    row-gap: var(--space-4);
+  }
+
+  .headerInner {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .navList {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-1);
+  }
+
+  .navLink {
+    padding: var(--space-2);
+    font-size: var(--font-size-sm);
+  }
+
+  .main,
+  .sidebar {
+    padding-inline: var(--space-3);
+  }
+}
